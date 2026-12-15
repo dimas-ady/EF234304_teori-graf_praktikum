@@ -1,6 +1,6 @@
 """
 TUGAS PRAKTIKUM TEORI GRAF - THE KNIGHT'S TOUR
-BAGIAN A : OPEN TOUR (kuda boleh mengakhiri perjalanan di kotak mana saja)
+BAGIAN A : OPEN TOUR
 
 Model graf:
   - Simpul (vertex)  : setiap kotak papan catur (baris, kolom)
@@ -11,16 +11,6 @@ Model graf:
 
 Algoritma:
   Backtracking (DFS) + heuristik Warnsdorff
-  (selalu coba dulu kotak tujuan yang punya langkah lanjutan paling sedikit).
-
-Fitur:
-  - Ukuran papan bisa diubah (5 s.d. 12)
-  - Posisi awal kuda dipilih dengan KLIK pada papan
-  - Animasi perjalanan + kecepatan bisa diatur
-  - Rute digambar berupa garis seperti pada gambar soal
-  - Opsi tampil/sembunyikan nomor langkah
-  - Informasi kotak akhir & apakah kebetulan juga berupa closed tour
-  - Simpan rute ke file teks
 
 Cara menjalankan:  python knights_tour_open.py
 """
@@ -37,23 +27,16 @@ MOVES = [(2, 1), (1, 2), (-1, 2), (-2, 1),
 #  BAGIAN ALGORITMA (tidak bergantung pada GUI, mudah dipakai Bagian B)
 # ----------------------------------------------------------------------
 def neighbors(r, c, n):
-    """Semua kotak yang bisa dicapai kuda dari (r, c) pada papan n x n."""
     return [(r + dr, c + dc) for dr, dc in MOVES
             if 0 <= r + dr < n and 0 <= c + dc < n]
 
 
 def can_attack(a, b):
-    """True jika kuda di kotak a menyerang kotak b (terhubung satu sisi)."""
     dr, dc = abs(a[0] - b[0]), abs(a[1] - b[1])
     return (dr, dc) in ((1, 2), (2, 1))
 
 
 def solve_open_tour(n, start, node_limit=3_000_000):
-    """
-    Cari open tour dari kotak `start` (baris, kolom), indeks mulai 0.
-    Mengembalikan list kotak berurutan (panjang n*n) atau None bila tidak
-    ditemukan / tidak ada solusi.
-    """
     total = n * n
     visited = [[False] * n for _ in range(n)]
     path = []
@@ -92,7 +75,6 @@ def solve_open_tour(n, start, node_limit=3_000_000):
 
 
 def to_notation(sq, n):
-    """Ubah (baris, kolom) ke notasi catur, mis. (0,0) -> a1 (baris 0 = atas)."""
     r, c = sq
     return f"{chr(ord('a') + c)}{n - r}"
 
