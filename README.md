@@ -53,7 +53,13 @@ python KnightsTourA.py
 python KnightsTourB.py
 ```
 ### Input
-1. -
-2. -
+1. Pilih ukuran papan yang diinginkan dengan mengubah bagian "Ukuran Papan", Dimulai dari 6 hingga 12, hanya genap
+2. Pilih Lokasi awal _Knight_ untuk memulai
+3. Pilih `Jalankan` untuk memulai tour-nya jika ingin melihat animasi langkah per langkah
+4. Pilih `Tampilkan Langsung` untuk memperlihatkan hasil tour knight tersebut tanpa animasi
+5. Nomor Langkah bisa dinonaktifkan melalui checkbox `Nomor Langkah`
 ## Output
-- `...`
+- Rute _Knight_ dari posisi awal hingga posisi akhir dengan seluruh kotak dikunjungi
+- Jumlah percobaan untuk menemukan rute hingga akhir
+- Hasil bisa disimpan melalui `Simpan Rute`
+- Garis yang menunjukkan jalur serang (langkah dari kotak akhir hingga kotak awal)
