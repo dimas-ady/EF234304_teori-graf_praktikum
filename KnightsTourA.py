@@ -12,7 +12,7 @@ Model graf:
 Algoritma:
   Backtracking (DFS) + heuristik Warnsdorff
 
-Cara menjalankan:  python knights_tour_open.py
+Cara menjalankan:  python KnightsTourA.py
 """
 
 import sys
